@@ -8,25 +8,30 @@ export default function App() {
   const [product, setProduct] = useState(null);
 
   useEffect(() => {
-    const DEFAULT_ALIAS = 'Kalpamas';
-    const DEFAULT_ALIASES = new Set(['Kalpamas', 'Kalpam', 'KALPAM', 'kalpam']);
+    const DEFAULT_ALIAS = 'BHUMI-SANJEEVINI';
+    const DEFAULT_ALIASES = new Set([
+      'BHUMI-SANJEEVINI',
+      'bhumi-sanjeevini',
+      'Bhumi-Sanjeevini',
+      'BHUMI SANJEEVINI',
+      'bhumi sanjeevini',
+      'Bhumi Sanjeevini',
+      'BHUMI%20SANJEEVINI',
+      'Bhumi%20Sanjeevini'
+    ]);
     const current = window.location.pathname || '/';
     const rawPath = current.replace(/^\//, '');
     const effectivePath = rawPath || DEFAULT_ALIAS;
     const found = findProductBySlug(effectivePath);
     setProduct(found);
     let desiredSlug = current;
-    if (!rawPath) {
+    if (!rawPath || DEFAULT_ALIASES.has(rawPath)) {
       desiredSlug = `/${DEFAULT_ALIAS}`;
-    } else if (DEFAULT_ALIASES.has(rawPath)) {
-      desiredSlug = `/${DEFAULT_ALIAS}`;
-    } else {
-      desiredSlug = current;
     }
     if (current !== desiredSlug) {
       window.history.replaceState(null, '', desiredSlug);
     }
-    document.title = `${found?.displayName || found?.brand || 'AMBA'} — Product Information`;
+    document.title = `${found?.displayName || found?.brand || 'BHUMI SANJEEVINI'} — Product Information`;
   }, []);
 
 
@@ -87,7 +92,7 @@ export default function App() {
               </div>
               <div className="flex-1">
                 <div className="text-[#d9c98f] text-xs sm:text-sm">Product Name:</div>
-                <div className="text-white text-xl sm:text-2xl font-semibold tracking-wide">{product?.displayName || product?.brand || 'HI POWER'}</div>
+                <div className="text-white text-xl sm:text-2xl font-semibold tracking-wide">{product?.displayName || product?.brand || 'BHUMI SANJEEVINI'}</div>
               </div>
             </div>
           </StarBorder>
@@ -102,7 +107,7 @@ export default function App() {
               </div>
               <div className="flex-1">
                 <div className="text-[#d9c98f] text-sm">Gazette Notification:</div>
-                <div className="text-white text-base sm:text-lg whitespace-pre-wrap">{product?.gazette || 'SO:3922(E), Dated: 12th September ,2024'}</div>
+                <div className="text-white text-base sm:text-lg whitespace-pre-wrap">{product?.gazette || '13th August, 2025 S.O. 3741(E)'}</div>
               </div>
             </div>
           </StarBorder>
@@ -192,14 +197,19 @@ export default function App() {
                 <span className="text-lg">🏭</span>
               </div>
               <div className="flex-1">
-                <div className="text-[#d9c98f] text-sm">Imported And Marketed By:</div>
-                <div className="Comp text-white/90 text-sm sm:text-base font-semibold">Amba Agro Company</div>
-                <div className="text-white/90 text-sm sm:text-base">Shop No.3, Sy.No.90/1</div>
-                <div className="text-white/90 text-sm sm:text-base">Kamat Layout, Bappa Grama Post Office</div>
-                <div className="text-white/90 text-sm sm:text-base">Machohalli, Bengaluru, Bengaluru Urban</div>
-                <div className="text-white/90 text-sm sm:text-base">Karnataka - 560091</div>
-                <div className="text-white/90 text-sm sm:text-base">Phone: 9380676778</div>
-                <div className="text-white/90 text-sm sm:text-base">E-mail: ambaagro76@gmail.com</div>
+                <div className="text-[#d9c98f] text-sm">{product?.company?.label || 'Manufactured and Marketed By:'}</div>
+                <div className="Comp text-white/90 text-sm sm:text-base font-semibold">{product?.company?.name || 'Godawari Agrotech,'}</div>
+                {(product?.company?.lines || [
+                  'Plot No.-4/1 1 P265,Basement Floor,',
+                  'Ward No.6A,National Highway No.50,',
+                  'Sindagi Road,Rambhapur Village,',
+                  'Vijayapura,Vijayapura District,',
+                  'Karnataka-586104',
+                  'Phone:9850052375',
+                  'E-Mail:godawariagrotech95@gmail.com'
+                ]).map((line, idx) => (
+                  <div key={idx} className="text-white/90 text-sm sm:text-base">{line}</div>
+                ))}
               </div>
             </div>
           </StarBorder>
@@ -210,7 +220,7 @@ export default function App() {
               </div>
               <div className="flex-1">
                 <div className="text-[#d9c98f] text-sm">Customer Care</div>
-                <div className="text-white/90 text-sm sm:text-base">9380676778</div>
+                <div className="text-white/90 text-sm sm:text-base">{product?.company?.customerCare || '9850052375'}</div>
               </div>
             </div>
           </StarBorder>
